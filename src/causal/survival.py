@@ -4,6 +4,7 @@ Survival analysis for time-to-dementia outcomes.
 
 import pandas as pd
 import numpy as np
+from typing import Dict, List, Optional, Tuple  # <--- FIXED: Added missing imports
 from lifelines import CoxPHFitter, KaplanMeierFitter
 from lifelines.statistics import logrank_test
 from sksurv.ensemble import RandomSurvivalForest
@@ -249,25 +250,3 @@ class SurvivalCATEEstimator:
         logger.info(f"Survival CATE at {time_horizon} years: mean={cate.mean():.4f}")
         
         return cate
-
-
-if __name__ == "__main__":
-    # Example usage
-    from sklearn.datasets import make_classification
-    
-    # Generate synthetic survival data
-    n = 1000
-    X, _ = make_classification(n_samples=n, n_features=10, random_state=42)
-    X_df = pd.DataFrame(X, columns=[f'X{i}' for i in range(10)])
-    
-    # Simulate time and event
-    T = np.random.exponential(scale=5, size=n)
-    E = np.random.binomial(1, 0.7, size=n)
-    
-    # Fit Cox PH model
-    analyzer = SurvivalAnalyzer(model_type='cox_ph')
-    analyzer.fit(X_df, pd.Series(T), pd.Series(E))
-    
-    # Get hazard ratios
-    hr = analyzer.get_hazard_ratios()
-    print(hr.head())
